@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   ALAN_KAY_QUOTE,
+  CARL_SAGAN_QUOTE,
   COMMUNITY_ENTRY,
   EXPERIENCE_ENTRIES,
   HERO_GREETINGS,
@@ -66,6 +67,15 @@ test('hero greetings cover required languages including Korean, Chinese, and Sou
     'The Internet was done so well that most people think of it as a natural resource like the Pacific Ocean, rather than something that was man-made. When was the last time a technology with a scale like that was so error-free?',
   );
   assert.equal(ALAN_KAY_QUOTE.attribution, '— Alan Kay, Dr Dobb’s Journal (2012)');
+  assert.equal(
+    CARL_SAGAN_QUOTE.text,
+    'There is perhaps no better demonstration of the folly of human conceits than this distant image of our tiny world. To me, it underscores our responsibility to deal more kindly with one another, and to preserve and cherish the pale blue dot, the only home we’ve ever known.',
+  );
+  assert.equal(CARL_SAGAN_QUOTE.attribution, '— Carl Sagan, Pale Blue Dot (1994)');
+  assert.equal(
+    CARL_SAGAN_QUOTE.href,
+    'https://youtu.be/wupToqz1e2g?si=r7E1bGtGZLdlW_6p',
+  );
 });
 
 test('resolveActiveTab maps URL hashes cleanly to site tabs', () => {

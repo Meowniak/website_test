@@ -9,7 +9,7 @@ import { Navbar } from './components/Navbar';
 import { ProjectsSection } from './components/ProjectsSection';
 import { QuoteAside } from './components/QuoteAside';
 import { TechnicalDomainsSection } from './components/TechnicalDomainsSection';
-import type { SiteTab } from './data/siteContent';
+import { CARL_SAGAN_QUOTE, type SiteTab } from './data/siteContent';
 import { resolveActiveTab } from './utils/contentFilters';
 import { HAS_PUBLISHED_NOTES } from './utils/journalLoader';
 
@@ -100,6 +100,7 @@ export default function App() {
             <HeroSection />
             <QuoteAside />
             <BeyondTerminalSection />
+            <QuoteAside quote={CARL_SAGAN_QUOTE} />
             <ContactSection />
           </div>
         )}

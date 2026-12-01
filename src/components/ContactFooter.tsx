@@ -47,9 +47,9 @@ export function ContactSection() {
     <section
       id="contact"
       aria-label="Contact"
-      className="mx-auto max-w-[880px] px-6 pb-10 sm:px-10 sm:pb-12"
+      className="mx-auto max-w-[880px] px-6 pt-9 pb-10 sm:px-10 sm:pt-11 sm:pb-12"
     >
-      <div className="border-t border-[var(--border-hairline)] pt-8 sm:pt-10">
+      <div>
         <p className="max-w-[58ch] text-[17px] leading-[1.68] text-[var(--text-secondary)] sm:text-[18px]">
           {SITE_PROFILE.contactPrompt}
         </p>

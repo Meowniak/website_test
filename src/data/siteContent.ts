@@ -121,6 +121,12 @@ export const ALAN_KAY_QUOTE = {
   attribution: '— Alan Kay, Dr Dobb’s Journal (2012)',
 } as const;
 
+export const CARL_SAGAN_QUOTE = {
+  text: 'There is perhaps no better demonstration of the folly of human conceits than this distant image of our tiny world. To me, it underscores our responsibility to deal more kindly with one another, and to preserve and cherish the pale blue dot, the only home we’ve ever known.',
+  attribution: '— Carl Sagan, Pale Blue Dot (1994)',
+  href: 'https://youtu.be/wupToqz1e2g?si=r7E1bGtGZLdlW_6p',
+} as const;
+
 export const SITE_PROFILE = {
   name: 'Atul Kayastha',
   domain: 'atulkayastha.com.np',
