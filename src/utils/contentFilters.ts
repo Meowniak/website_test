@@ -2,9 +2,20 @@ import type {
   JournalCategory,
   JournalEntry,
   ProjectEntry,
+  SiteTab,
   TechDepth,
   TechnicalDomain,
 } from '../data/siteContent';
+
+export function resolveActiveTab(rawHash: string, hasNotes = false): SiteTab {
+  const normalized = rawHash.replace(/^#\/?/, '').trim().toLowerCase();
+  if (normalized === 'work') return 'work';
+  if (normalized === 'projects' || normalized === 'selected') return 'projects';
+  if (normalized === 'domains') return 'domains';
+  if (normalized === 'community') return 'community';
+  if (normalized === 'notes' && hasNotes) return 'notes';
+  return 'home';
+}
 
 export function countCapabilitiesByDepth(domains: readonly TechnicalDomain[]): {
   all: number;

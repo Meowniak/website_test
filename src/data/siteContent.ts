@@ -70,6 +70,52 @@ export type JournalCategory =
   | 'Experiments'
   | 'Personal Notes';
 
+export type SiteTab = 'home' | 'work' | 'projects' | 'domains' | 'community' | 'notes';
+
+export interface GreetingItem {
+  text: string;
+  lang: string;
+  script:
+    | 'latin'
+    | 'devanagari'
+    | 'hangul'
+    | 'bengali'
+    | 'cyrillic'
+    | 'hanzi'
+    | 'tamil'
+    | 'sinhala';
+  label: string;
+}
+
+export const HERO_GREETINGS: readonly GreetingItem[] = [
+  { text: 'Hello', lang: 'en', script: 'latin', label: 'English' },
+  { text: 'नमस्ते', lang: 'ne', script: 'devanagari', label: 'Nepali' },
+  { text: '안녕하세요', lang: 'ko', script: 'hangul', label: 'Korean' },
+  { text: 'নমস্কার', lang: 'bn', script: 'bengali', label: 'Bengali' },
+  { text: 'Привет', lang: 'ru', script: 'cyrillic', label: 'Russian' },
+  { text: 'प्रणाम', lang: 'mai', script: 'devanagari', label: 'Maithili' },
+  { text: '你好', lang: 'zh', script: 'hanzi', label: 'Chinese' },
+  { text: 'வணக்கம்', lang: 'ta', script: 'tamil', label: 'Tamil' },
+  { text: 'Hallo', lang: 'de', script: 'latin', label: 'German' },
+  { text: 'ආයුබෝවන්', lang: 'si', script: 'sinhala', label: 'Sinhala' },
+  { text: 'Hola', lang: 'es', script: 'latin', label: 'Spanish' },
+  { text: 'ज्वजलपा', lang: 'new', script: 'devanagari', label: 'Newari' },
+] as const;
+
+export interface PersonalInterest {
+  id: 'mythology' | 'linguistics' | 'philosophy' | 'astronomy' | 'literature' | 'hiking';
+  label: string;
+}
+
+export const PERSONAL_INTERESTS: readonly PersonalInterest[] = [
+  { id: 'mythology', label: 'Mythology' },
+  { id: 'linguistics', label: 'Text Linguistics' },
+  { id: 'philosophy', label: 'Philosophy' },
+  { id: 'astronomy', label: 'Astronomy' },
+  { id: 'literature', label: 'Literature' },
+  { id: 'hiking', label: 'Hiking' },
+] as const;
+
 export const ALAN_KAY_QUOTE = {
   text: 'The Internet was done so well that most people think of it as a natural resource like the Pacific Ocean, rather than something that was man-made. When was the last time a technology with a scale like that was so error-free?',
   attribution: '— Alan Kay, Dr Dobb’s Journal (2012)',
@@ -80,14 +126,14 @@ export const SITE_PROFILE = {
   domain: 'atulkayastha.com.np',
   location: 'Nepal',
   openingParagraph:
-    "I enjoy figuring things out, exploring unfamiliar places, and having conversations that leave me thinking. Sometimes that curiosity takes me into technology; other times, into people, places, and ideas. I'm still figuring plenty of things out, and this is a small corner of the internet for some of what I've worked on, learned, and found interesting.",
+    'Based in Nepal. By day I work with Linux and open-source clouds; the rest of the time goes to curiosity, quiet places, and whatever else catches my attention. Just a small corner of the internet to keep a few projects and pieces of life in one place.',
   beyondHeadline: 'Not everything needs to run in a terminal.',
   beyondParagraphs: [
     'Away from work, I spend time hiking, travelling to unfamiliar places, and seeing how different people and cultures live. I enjoy photography, listening to music, and reading when I want to slow down.',
     'Every now and then I also enjoy getting lost in a good conversation or a philosophical question that does not really have a neat answer. None of this is a productivity habit or a work-life strategy; it is just the rest of my life.',
   ],
   contactPrompt:
-    "If you'd like to catch up, talk about Linux or open source, or reach out about work, feel free to say hello.",
+    'If you’d like to catch up, talk about Linux or open source, or just say hi, feel free to reach out.',
   contact: {
     email: 'atulkayastha1@gmail.com',
     whatsapp: {
@@ -98,10 +144,6 @@ export const SITE_PROFILE = {
       label: 'LinkedIn',
       href: 'https://www.linkedin.com/in/atulkayastha',
     },
-    github: {
-      label: 'GitHub',
-      href: 'https://github.com/Meowniak',
-    },
     canopyx: {
       label: 'Canopyˣ',
       href: 'https://canopyx.mandap.com.np/',
@@ -109,12 +151,12 @@ export const SITE_PROFILE = {
   },
 } as const;
 
-export const NAV_LINKS = [
-  { label: 'Work', href: '#work' },
-  { label: 'Selected', href: '#projects' },
-  { label: 'Domains', href: '#domains' },
-  { label: 'Community', href: '#community' },
-  { label: 'Beyond', href: '#beyond' },
+export const NAV_TABS: readonly { id: Exclude<SiteTab, 'notes'>; label: string; href: string }[] = [
+  { id: 'home', label: 'Home', href: '#home' },
+  { id: 'work', label: 'Work', href: '#work' },
+  { id: 'projects', label: 'Projects', href: '#projects' },
+  { id: 'domains', label: 'Domains', href: '#domains' },
+  { id: 'community', label: 'Community', href: '#community' },
 ] as const;
 
 export const EXPERIENCE_ENTRIES: ExperienceEntry[] = [
@@ -146,9 +188,9 @@ export const EXPERIENCE_ENTRIES: ExperienceEntry[] = [
       sizeClass: 'h-[23px] sm:h-[25px]',
     },
     teaser:
-      'An early-stage venture started alongside day-to-day work, exploring practical server, network, and small software projects.',
+      'A small venture started alongside day-to-day work, exploring practical server, network, and software projects.',
     details: [
-      'Still small and early-stage. The idea is straightforward: help local teams think sensibly about servers, networks, and practical tooling without over-complicating things.',
+      'The idea is straightforward: help local teams think sensibly about servers, networks, and practical tooling without over-complicating things.',
     ],
     link: {
       label: 'canopyx.mandap.com.np',
@@ -166,9 +208,9 @@ export const EXPERIENCE_ENTRIES: ExperienceEntry[] = [
       sizeClass: 'h-[21px] sm:h-[22px]',
     },
     teaser:
-      'Nearly three years working remotely with Linux and OpenStack, and the stretch where most of my infrastructure instincts took shape.',
+      'The stretch with Linux and OpenStack where most of my infrastructure instincts took shape.',
     details: [
-      'Worked day-to-day on Linux systems, OpenStack IaaS infrastructure, virtualization, networking, and configuration management in a remote setup.',
+      'Worked day-to-day on Linux systems, OpenStack IaaS infrastructure, virtualization, networking, and configuration management.',
       'What made those years especially formative was having real room for R&D: trying unfamiliar tools in lab environments, breaking setups to see why they failed, and gradually building comfort with how cloud platforms behave under real use.',
     ],
   },
@@ -185,8 +227,7 @@ export const EXPERIENCE_ENTRIES: ExperienceEntry[] = [
     teaser:
       'Moved into infrastructure from IT administration, looking after on-premise servers, internal tools, and day-to-day coordination.',
     details: [
-      'Administered on-premise servers, built internal tools, and put together more consistent setups for the team.',
-      'Also handled administrative responsibilities outside the technical brief, often sitting in the middle between what IT needed and how non-technical decision-makers viewed trade-offs.',
+      'Put together more consistent setups for the team while sitting between what IT needed and how non-technical decision-makers viewed trade-offs.',
     ],
   },
   {
@@ -200,10 +241,9 @@ export const EXPERIENCE_ENTRIES: ExperienceEntry[] = [
       sizeClass: 'h-[22px] sm:h-[24px]',
     },
     teaser:
-      'Led the hospital IT team and helped deploy on-site IT systems at Tribhuvan International Airport during COVID-19 testing.',
+      'Led the hospital IT team and deployed field systems at Tribhuvan International Airport during COVID-19 testing.',
     details: [
-      'Supervised the hospital IT team through busy clinical days where equipment and networks simply needed to keep working.',
-      'Set up and supported field IT systems at TIA Airport for COVID-19 testing operations, which taught me a lot about working steadily when timelines are tight.',
+      'Kept clinical equipment and networks steady through busy days, and learned to work calmly when timelines were tight and downtime was not an option.',
     ],
   },
 ];
@@ -219,7 +259,7 @@ export const COMMUNITY_ENTRY: CommunityEntry = {
     sizeClass: 'h-[23px] sm:h-[25px]',
   },
   summary:
-    'Spent two years as Executive Manager and helped organise Software Freedom Day for two consecutive years alongside students and volunteers around Nepal’s open-source community.',
+    'Helped organise Software Freedom Day for two consecutive years alongside students and volunteers across Nepal’s open-source community.',
   note:
     'A lot of what I enjoy happens around people as much as machines: helping people getting started with Linux, sharing notes, and figuring things out together when someone gets stuck.',
 };
@@ -301,9 +341,9 @@ export const PROJECTS: ProjectEntry[] = [
     title: 'NEXT 2019',
     weight: 'fuller',
     summary:
-      'Proposed and coordinated the first three-day technology expo at NCIT, put together over months with a core team of ten students, sponsors, competitions, and guests from the tech and education communities.',
+      'Proposed and led the first three-day technology expo at NCIT with a core team of ten students, sponsors, competitions, and guests from the tech and education communities.',
     detail:
-      'Most of the real work was coordination, persuasion, and keeping a lot of moving parts calm over six months. It remains one of the things I am genuinely proud of helping pull together.',
+      'Most of the real work was coordination, persuasion, and keeping a lot of moving parts calm over six months. It remains one of the things I am genuinely proud of.',
   },
   {
     id: 'booking-management-tool',
@@ -317,27 +357,6 @@ export const PROJECTS: ProjectEntry[] = [
       label: 'Canopyˣ',
       href: 'https://canopyx.mandap.com.np/',
     },
-  },
-  {
-    id: 'client-display-troubleshooting',
-    title: 'On-site client display issue',
-    weight: 'brief',
-    summary:
-      'Tracked down a stubborn small-screen display problem during an on-premises rollout, got the hardware working on site, and documented the fix so it carried into the next release.',
-  },
-  {
-    id: 'internal-ubuntu-customisation',
-    title: 'Custom Ubuntu setup for internal use',
-    weight: 'brief',
-    summary:
-      'Prepared a customised Ubuntu setup for internal machines so new workstations started with sensible, consistent defaults and needed far less manual setup.',
-  },
-  {
-    id: 'automation-workflows',
-    title: 'Background automation workflows',
-    weight: 'brief',
-    summary:
-      'Small unattended workflows built to handle repetitive fetching, deduplication, and publishing chores so routine work does not require manual copy-paste.',
   },
 ];
 

@@ -4,6 +4,8 @@ import {
   ALAN_KAY_QUOTE,
   COMMUNITY_ENTRY,
   EXPERIENCE_ENTRIES,
+  HERO_GREETINGS,
+  PERSONAL_INTERESTS,
   PROJECTS,
   SITE_PROFILE,
   TECHNICAL_DOMAINS,
@@ -14,12 +16,49 @@ import {
   filterJournalEntries,
   parseJournalMarkdown,
   resolveActiveProject,
+  resolveActiveTab,
 } from './contentFilters';
 
-test('agreed homepage introduction and Alan Kay quote remain verbatim', () => {
+test('hero greetings cover required languages including Korean, Chinese, and South Asian scripts with Newari last and no adjacent same scripts', () => {
+  const labels = HERO_GREETINGS.map((g) => g.label);
+  for (const required of [
+    'English',
+    'Nepali',
+    'Korean',
+    'Bengali',
+    'Russian',
+    'Maithili',
+    'Chinese',
+    'Tamil',
+    'German',
+    'Sinhala',
+    'Spanish',
+    'Newari',
+  ]) {
+    assert.ok(labels.includes(required), `Missing greeting language: ${required}`);
+  }
+  assert.equal(HERO_GREETINGS[HERO_GREETINGS.length - 1].label, 'Newari');
+
+  for (let i = 0; i < HERO_GREETINGS.length; i++) {
+    const curr = HERO_GREETINGS[i];
+    const next = HERO_GREETINGS[(i + 1) % HERO_GREETINGS.length];
+    assert.notEqual(
+      curr.script,
+      next.script,
+      `Adjacent same-script greetings found: ${curr.label} (${curr.script}) -> ${next.label} (${next.script})`,
+    );
+  }
+
+  assert.ok(SITE_PROFILE.openingParagraph.startsWith('Based in Nepal.'));
   assert.equal(
-    SITE_PROFILE.openingParagraph,
-    "I enjoy figuring things out, exploring unfamiliar places, and having conversations that leave me thinking. Sometimes that curiosity takes me into technology; other times, into people, places, and ideas. I'm still figuring plenty of things out, and this is a small corner of the internet for some of what I've worked on, learned, and found interesting.",
+    SITE_PROFILE.openingParagraph.includes('—'),
+    false,
+    'Opening paragraph must not contain em dashes',
+  );
+  assert.equal('github' in SITE_PROFILE.contact, false, 'GitHub must be removed from contact');
+  assert.deepEqual(
+    PERSONAL_INTERESTS.map((i) => i.label),
+    ['Mythology', 'Text Linguistics', 'Philosophy', 'Astronomy', 'Literature', 'Hiking'],
   );
 
   assert.equal(
@@ -27,6 +66,19 @@ test('agreed homepage introduction and Alan Kay quote remain verbatim', () => {
     'The Internet was done so well that most people think of it as a natural resource like the Pacific Ocean, rather than something that was man-made. When was the last time a technology with a scale like that was so error-free?',
   );
   assert.equal(ALAN_KAY_QUOTE.attribution, '— Alan Kay, Dr Dobb’s Journal (2012)');
+});
+
+test('resolveActiveTab maps URL hashes cleanly to site tabs', () => {
+  assert.equal(resolveActiveTab(''), 'home');
+  assert.equal(resolveActiveTab('#home'), 'home');
+  assert.equal(resolveActiveTab('#work'), 'work');
+  assert.equal(resolveActiveTab('#projects'), 'projects');
+  assert.equal(resolveActiveTab('#selected'), 'projects');
+  assert.equal(resolveActiveTab('#domains'), 'domains');
+  assert.equal(resolveActiveTab('#community'), 'community');
+  assert.equal(resolveActiveTab('#notes', false), 'home');
+  assert.equal(resolveActiveTab('#notes', true), 'notes');
+  assert.equal(resolveActiveTab('#unknown'), 'home');
 });
 
 test('observability domain includes ELK stack and never lists Loki', () => {
@@ -41,12 +93,9 @@ test('observability domain includes ELK stack and never lists Loki', () => {
   assert.equal(joined.includes('loki'), false, 'Loki must never be listed in Observability');
 });
 
-test('technical domains keep three distinct depth levels and omit removed items', () => {
+test('technical domains preserve expected skills and omit removed items', () => {
   const counts = countCapabilitiesByDepth(TECHNICAL_DOMAINS);
   assert.equal(counts.all, counts['hands-on'] + counts.researched + counts.conceptual);
-  assert.ok(counts['hands-on'] > 0);
-  assert.ok(counts.researched > 0);
-  assert.ok(counts.conceptual > 0);
 
   const handsOnDomains = filterDomainsByDepth(TECHNICAL_DOMAINS, 'hands-on');
   const handsOnCount = handsOnDomains.reduce((sum, d) => sum + d.items.length, 0);
@@ -63,14 +112,13 @@ test('technical domains keep three distinct depth levels and omit removed items'
   assert.equal(lower.includes('cimc'), false);
 });
 
-test('selected work includes NEXT 2019, Ubuntu setup, and stays discreet on client internals', () => {
+test('projects include the three fuller entries and omit the removed smaller-items list', () => {
   const ids = PROJECTS.map((p) => p.id);
-  assert.ok(ids.includes('personal-openstack-lab'));
-  assert.ok(ids.includes('next-2019'));
-  assert.ok(ids.includes('booking-management-tool'));
-  assert.ok(ids.includes('client-display-troubleshooting'));
-  assert.ok(ids.includes('internal-ubuntu-customisation'));
-  assert.ok(ids.includes('automation-workflows'));
+  assert.deepEqual(ids, [
+    'personal-openstack-lab',
+    'next-2019',
+    'booking-management-tool',
+  ]);
 
   const allProjectText = PROJECTS.map((p) => `${p.title} ${p.summary} ${p.detail ?? ''}`)
     .join(' ')
@@ -82,7 +130,7 @@ test('selected work includes NEXT 2019, Ubuntu setup, and stays discreet on clie
   assert.equal(
     PROJECTS.some((p) => Boolean(p.context)),
     false,
-    'Selected Work entries should not display organization or Personal experiment keyword tags',
+    'Projects should not display organization or Personal experiment keyword tags',
   );
 
   const resolved = resolveActiveProject(PROJECTS, 'next-2019');

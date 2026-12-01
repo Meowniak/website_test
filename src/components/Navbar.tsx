@@ -1,125 +1,84 @@
-import { useEffect, useState } from 'react';
-import { Menu, X } from 'lucide-react';
-import { NAV_LINKS, SITE_PROFILE } from '../data/siteContent';
+import { NAV_TABS, type SiteTab } from '../data/siteContent';
 import { HAS_PUBLISHED_NOTES } from '../utils/journalLoader';
 
 interface NavbarProps {
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
+  activeTab: SiteTab;
+  onSelectTab: (tab: SiteTab) => void;
 }
 
-export function Navbar({ theme, onToggleTheme }: NavbarProps) {
-  const [mobileOpen, setMobileOpen] = useState(false);
-
-  const visibleLinks = [
-    ...NAV_LINKS,
-    ...(HAS_PUBLISHED_NOTES ? [{ label: 'Notes', href: '#notes' }] : []),
-    { label: 'Contact', href: '#contact' },
+export function Navbar({ theme, onToggleTheme, activeTab, onSelectTab }: NavbarProps) {
+  const visibleTabs: { id: SiteTab; label: string; href: string }[] = [
+    ...NAV_TABS,
+    ...(HAS_PUBLISHED_NOTES ? [{ id: 'notes' as const, label: 'Notes', href: '#notes' }] : []),
   ];
 
-  useEffect(() => {
-    if (!mobileOpen) return;
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setMobileOpen(false);
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [mobileOpen]);
+  const handleTabClick = (event: React.MouseEvent<HTMLAnchorElement>, tab: SiteTab) => {
+    event.preventDefault();
+    onSelectTab(tab);
+  };
 
   return (
-    <header className="mx-auto max-w-[920px] px-6 pt-8 pb-6 sm:px-10 sm:pt-11">
-      <div className="flex items-center justify-between gap-6 border-b border-[var(--border-hairline)] pb-5">
-        <a
-          href="#top"
-          className="text-[17px] font-medium tracking-[-0.01em] text-[var(--text-primary)] whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-[var(--accent)]"
-        >
-          {SITE_PROFILE.name}
-        </a>
-
+    <header className="mx-auto w-full max-w-[880px] px-5 pt-7 pb-4 sm:px-10 sm:pt-10">
+      <div className="flex items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-3.5 sm:gap-6 sm:pb-4">
         <nav
           aria-label="Primary navigation"
-          className="hidden sm:flex items-center gap-6 text-[15px]"
+          className="flex min-w-0 items-center gap-3 text-[13px] sm:gap-7 sm:text-[15.5px]"
         >
-          {visibleLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-[var(--text-muted)] whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-[var(--text-primary)]"
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
-
-        <div className="flex items-center gap-1 shrink-0">
-          {/* Quiet borderless eclipse toggle */}
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            aria-pressed={theme === 'dark'}
-            aria-label={theme === 'dark' ? 'Switch to light paper theme' : 'Switch to dark ink theme'}
-            title={theme === 'dark' ? 'Light theme' : 'Dark theme'}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[var(--text-muted)] transition-colors duration-150 hover:text-[var(--text-primary)]"
-          >
-            <svg
-              viewBox="0 0 20 20"
-              width="17"
-              height="17"
-              aria-hidden="true"
-              className="transition-transform duration-200"
-              style={{ transform: theme === 'dark' ? 'rotate(180deg)' : 'rotate(0deg)' }}
-            >
-              <circle
-                cx="10"
-                cy="10"
-                r="7.25"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.4"
-              />
-              <path d="M10 2.75 A7.25 7.25 0 0 1 10 17.25 Z" fill="currentColor" />
-            </svg>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-expanded={mobileOpen}
-            aria-controls="mobile-navigation-drawer"
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-10 w-10 items-center justify-center text-[var(--text-muted)] transition-colors duration-150 hover:text-[var(--text-primary)] sm:hidden"
-          >
-            {mobileOpen ? (
-              <X className="h-5 w-5" aria-hidden="true" />
-            ) : (
-              <Menu className="h-5 w-5" aria-hidden="true" />
-            )}
-          </button>
-        </div>
-      </div>
-
-      {mobileOpen && (
-        <nav
-          id="mobile-navigation-drawer"
-          aria-label="Mobile navigation"
-          className="border-b border-[var(--border-hairline)] py-3 sm:hidden"
-        >
-          <div className="flex flex-col">
-            {visibleLinks.map((link) => (
+          {visibleTabs.map((tab) => {
+            const isActive = activeTab === tab.id;
+            return (
               <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className="flex min-h-[44px] items-center text-[16px] text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
+                key={tab.id}
+                href={tab.href}
+                aria-current={isActive ? 'page' : undefined}
+                onClick={(e) => handleTabClick(e, tab.id)}
+                className={`relative py-1 whitespace-nowrap shrink-0 transition-colors duration-150 ${
+                  isActive
+                    ? 'font-medium text-[var(--accent)]'
+                    : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+                }`}
               >
-                {link.label}
+                {tab.label}
+                <span
+                  aria-hidden="true"
+                  className={`absolute inset-x-0 -bottom-[2px] h-[1.5px] bg-[var(--accent)] transition-transform duration-200 origin-left ${
+                    isActive ? 'scale-x-100' : 'scale-x-0'
+                  }`}
+                />
               </a>
-            ))}
-          </div>
+            );
+          })}
         </nav>
-      )}
+
+        <button
+          type="button"
+          onClick={onToggleTheme}
+          aria-pressed={theme === 'dark'}
+          aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+          className="inline-flex h-9 w-9 -mr-1.5 shrink-0 cursor-pointer items-center justify-center rounded-full text-[var(--text-muted)] transition-colors duration-150 hover:text-[var(--accent)] sm:h-10 sm:w-10"
+        >
+          <svg
+            viewBox="0 0 20 20"
+            width="17"
+            height="17"
+            aria-hidden="true"
+            className="transition-transform duration-200"
+            style={{ transform: theme === 'dark' ? 'rotate(180deg)' : 'rotate(0deg)' }}
+          >
+            <circle
+              cx="10"
+              cy="10"
+              r="7.25"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.4"
+            />
+            <path d="M10 2.75 A7.25 7.25 0 0 1 10 17.25 Z" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
     </header>
   );
 }

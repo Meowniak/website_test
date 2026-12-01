@@ -4,21 +4,17 @@ export function QuoteAside() {
   return (
     <aside
       aria-label="Quotation"
-      className="border-y border-[var(--border-hairline)] bg-[var(--bg-beyond)]"
+      className="himalayan-band border-y border-[var(--border-hairline)]"
     >
-      <div className="mx-auto max-w-[920px] px-6 py-9 sm:px-10 sm:py-11">
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-12 md:gap-10">
-          <div className="md:col-span-3" aria-hidden="true" />
-
-          <figure className="md:col-span-9">
-            <blockquote className="max-w-[58ch] text-[clamp(1.125rem,1.65vw,1.32rem)] italic leading-[1.62] tracking-[-0.005em] text-[var(--text-primary)]">
-              “{ALAN_KAY_QUOTE.text}”
-            </blockquote>
-            <figcaption className="mt-3 text-[14px] text-[var(--accent)]">
-              {ALAN_KAY_QUOTE.attribution}
-            </figcaption>
-          </figure>
-        </div>
+      <div className="relative z-10 mx-auto max-w-[880px] px-6 py-7 sm:px-10 sm:py-8">
+        <figure>
+          <blockquote className="max-w-[60ch] text-[clamp(1.02rem,1.28vw,1.16rem)] italic leading-[1.64] tracking-[-0.005em] text-[var(--text-primary)]">
+            “{ALAN_KAY_QUOTE.text}”
+          </blockquote>
+          <figcaption className="mt-2.5 text-[13.5px] text-[var(--accent)] sm:text-[14.5px]">
+            {ALAN_KAY_QUOTE.attribution}
+          </figcaption>
+        </figure>
       </div>
     </aside>
   );
