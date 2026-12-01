@@ -1,11 +1,26 @@
-<div align="center">
+# atulkayastha.com.np
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Personal website for Atul Kayastha, built with Vite, React, TypeScript, and Tailwind CSS.
 
-  <h1>Built with AI Studio</h2>
+## Local development
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+```bash
+npm install --legacy-peer-deps
+npm run dev
+```
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+The dev server listens on `http://localhost:3000`.
 
-</div>
+## Type-check and build
+
+```bash
+npm run lint
+npm run build
+```
+
+Static output is written to `dist/` and deployed to GitHub Pages via `.github/workflows/deploy.yml`.
+
+## Content updates
+
+- Main site content lives in `src/data/siteContent.ts`.
+- Published Markdown notes placed in `src/content/journal/` automatically enable the Notes section.
